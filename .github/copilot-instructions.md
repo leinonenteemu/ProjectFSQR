@@ -10,7 +10,7 @@
 
 - `Assets/Scripts` — C# scripts.
 - `Assets/Prefabs` — reusable prefabs.
-- `Assets/Sprites` — textures and sprite assets.
+- `Assets/Sprites` — sprite assets.
 - `Assets/Audio` — music and sound effects.
 - `Assets/Animations` — animation clips and Animator Controllers.
 - `Assets/Materials` — materials.
@@ -21,8 +21,9 @@
 ## Unity and C# Practices
 
 - Follow the style and architecture already present in the project; search for an existing solution before introducing a new system or manager.
-- Use clear PascalCase names for types and public members, and camelCase for locals and private fields.
+- Use clear PascalCase names for types and public members, and _camelCase private fields and camelCase for local variables.
 - Prefer `[SerializeField] private` fields over public fields used only for Inspector configuration.
+- Prefer `public get; private set;` for fields that must be read in other files. If write-access is needed, provide it via public functions instead.
 - Cache component references; avoid repeated `GetComponent` calls in per-frame or frequent callbacks.
 - Use `FixedUpdate` for Rigidbody physics and account for `Time.deltaTime` in frame-based movement.
 - Use 2D components and APIs where appropriate, such as `SpriteRenderer`, `Rigidbody2D`, and `Collider2D`.
@@ -38,7 +39,9 @@
 
 ## Workflow and Validation
 
+- Always confirm changes to files, and the creation of new files.
+- Never create new requirements. When requests have ambiguity, ask for clarification.
 - Make focused changes and preserve existing behavior.
 - Add or update tests for behavior changes when the project has an appropriate test assembly.
 - Run the smallest relevant Unity EditMode or PlayMode test, build, or validation available for the change.
-- Report checks accurately; never claim validation passed if it was not run.
+- Report checks accurately; never claim validation passed if it was not run. Never edit or delete unit tests to bypass failed checks.
