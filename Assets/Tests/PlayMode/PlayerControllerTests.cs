@@ -122,6 +122,29 @@ public sealed class PlayerControllerTests : InputTestFixture
     }
 
     [Test]
+    public void StateChangedNotifiesOnEachMovementStateTransition()
+    {
+        List<PlayerController.MovementState> states = new List<PlayerController.MovementState>();
+        controller.StateChanged += states.Add;
+
+        controller.ToggleFlight();
+        body.position = new Vector2(6f, 0f);
+        controller.ToggleFlight();
+        CreateLandingPad(body.position, 2f);
+        Physics2D.SyncTransforms();
+        controller.CheckLandingState();
+
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                PlayerController.MovementState.Flying,
+                PlayerController.MovementState.FlightDecay,
+                PlayerController.MovementState.Walking
+            },
+            states);
+    }
+
+    [Test]
     public void LandingPadQueryOnlyMatchesTheConfiguredLayer()
     {
         body.position = new Vector2(6f, 0f);
@@ -185,7 +208,6 @@ public sealed class PlayerControllerTests : InputTestFixture
         controller.CheckLandingState();
 
         Assert.That(controller.State, Is.EqualTo(PlayerController.MovementState.Walking));
-        Assert.That(controller.CanShoot, Is.True);
         Assert.That(body.linearVelocity.y, Is.EqualTo(0f));
     }
 
@@ -197,7 +219,6 @@ public sealed class PlayerControllerTests : InputTestFixture
 
         Assert.That(controller.Energy, Is.EqualTo(0f));
         Assert.That(controller.State, Is.EqualTo(PlayerController.MovementState.Walking));
-        Assert.That(controller.CanShoot, Is.True);
     }
 
     [Test]
@@ -226,7 +247,6 @@ public sealed class PlayerControllerTests : InputTestFixture
         controller.CheckLandingState();
 
         Assert.That(health.IsDead, Is.True);
-        Assert.That(controller.CanShoot, Is.False);
     }
 
     [Test]
@@ -236,7 +256,6 @@ public sealed class PlayerControllerTests : InputTestFixture
 
         Assert.That(controller.State, Is.EqualTo(PlayerController.MovementState.Flying));
         Assert.That(controller.Energy, Is.GreaterThan(0f));
-        Assert.That(controller.CanShoot, Is.False);
     }
 
     [Test]
@@ -258,7 +277,6 @@ public sealed class PlayerControllerTests : InputTestFixture
 
         Assert.That(controller.State, Is.EqualTo(PlayerController.MovementState.Walking));
         Assert.That(controller.Energy, Is.GreaterThan(0f));
-        Assert.That(controller.CanShoot, Is.True);
     }
 
     [Test]
@@ -304,14 +322,13 @@ public sealed class PlayerControllerTests : InputTestFixture
     }
 
     [Test]
-    public void DamageAfterDeath_StopsMovementAndDisablesShooting()
+    public void DamageAfterDeath_StopsMovementAndMarksPlayerDead()
     {
         body.linearVelocity = Vector2.right * 5f;
 
         health.Die();
 
         Assert.That(body.linearVelocity, Is.EqualTo(Vector2.zero));
-        Assert.That(controller.CanShoot, Is.False);
         Assert.That(controller.IsDead, Is.True);
     }
 

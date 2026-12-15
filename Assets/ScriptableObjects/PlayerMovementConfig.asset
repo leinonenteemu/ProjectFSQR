@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36fa053f73a9abb4b96a2f992008a711, type: 3}
   m_Name: PlayerMovementConfig
   m_EditorClassIdentifier: ProjectFSQR.Runtime::PlayerMovementConfig
-  walkingSpeed: 3.5
-  walkingAcceleration: 20
+  walkingSpeed: 3.2
+  walkingAcceleration: 34
   walkingDeceleration: 24
   walkingEnergyRechargePerSecond: 20
-  horizontalFlightAcceleration: 32
-  maximumHorizontalFlightSpeed: 16
+  horizontalFlightAcceleration: 42
+  maximumHorizontalFlightSpeed: 8
   verticalFlightAcceleration: 32
   minimumClimbSpeed: 1
   baselineClimbSpeed: 2
-  maximumClimbSpeed: 16
+  maximumClimbSpeed: 6
   flyingEnergyDrainPerSecond: 15
   maximumEnergy: 100
   flightDecayDuration: 1.5
@@ -40,11 +40,11 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: -2.558029
+      outSlope: -2.558029
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.027923286
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2

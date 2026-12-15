@@ -28,7 +28,7 @@ public sealed class PlayerController : MonoBehaviour
     public float Energy { get; private set; }
     public float MaximumEnergy => movementConfig.MaximumEnergy;
     public bool IsDead => health != null && health.IsDead;
-    public bool CanShoot => movementConfig != null && !IsDead && State == MovementState.Walking;
+    public event Action<MovementState> StateChanged;
 
     private void Awake()
     {
@@ -188,7 +188,7 @@ public sealed class PlayerController : MonoBehaviour
         if (State == MovementState.Walking)
         {
             if (Energy > 0f && IsOnLandingPad())
-                State = MovementState.Flying;
+                SetState(MovementState.Flying);
         }
         else if (State == MovementState.Flying)
         {
@@ -270,17 +270,26 @@ public sealed class PlayerController : MonoBehaviour
 
     private void BeginFlightDecay()
     {
-        State = MovementState.FlightDecay;
+        SetState(MovementState.FlightDecay);
         flightDecayElapsed = 0f;
     }
 
     private void Land()
     {
-        State = MovementState.Walking;
+        SetState(MovementState.Walking);
         flightDecayElapsed = 0f;
         body.linearVelocity = new Vector2(
             Mathf.Clamp(body.linearVelocity.x, -movementConfig.WalkingSpeed, movementConfig.WalkingSpeed),
             0f);
+    }
+
+    private void SetState(MovementState state)
+    {
+        if (State == state)
+            return;
+
+        State = state;
+        StateChanged?.Invoke(state);
     }
 
     private void KeepPlayerInView()

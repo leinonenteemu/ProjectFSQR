@@ -633,6 +633,8 @@ GameObject:
   - component: {fileID: 1222566018}
   - component: {fileID: 1222566017}
   - component: {fileID: 1222566021}
+  - component: {fileID: 1222566022}
+  - component: {fileID: 1222566023}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -728,11 +730,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 334685f54f42dfa41b5807df9ca24ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ProjectFSQR.Runtime::PlayerShooter
-  projectilePrefab: {fileID: 4734676817032378699, guid: 349379b76b0191842bf4bc80a809da01, type: 3}
-  firePoint: {fileID: 540379238}
-  aimCamera: {fileID: 0}
-  projectileSpeed: 12
-  shotsPerSecond: 5
+  _projectilePrefab: {fileID: 4734676817032378699, guid: 349379b76b0191842bf4bc80a809da01, type: 3}
+  _firePoint: {fileID: 540379238}
+  _aimCamera: {fileID: 0}
+  _projectileSpeed: 12
+  _shotsPerSecond: 5
 --- !u!114 &1222566018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -836,6 +838,48 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ProjectFSQR.Runtime::PlayerHealth
   maximumHealth: 3
+--- !u!114 &1222566022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222566014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
+--- !u!114 &1222566023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222566014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c43faf30966ce9488e8f1b3d2e148b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ProjectFSQR.Runtime::PlayerInputModeController
 --- !u!1 &1420998275
 GameObject:
   m_ObjectHideFlags: 0
