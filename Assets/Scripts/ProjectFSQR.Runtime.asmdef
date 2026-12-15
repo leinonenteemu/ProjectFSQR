@@ -1,0 +1,7 @@
+{
+  "name": "ProjectFSQR.Runtime",
+  "references": [
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": true
+}

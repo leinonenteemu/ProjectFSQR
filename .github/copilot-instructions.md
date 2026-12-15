@@ -22,7 +22,7 @@
 
 - Follow the style and architecture already present in the project; search for an existing solution before introducing a new system or manager.
 - Follow good code architecture and programming rules where applicable; Write code that follows the SOLID principles; Especially prefer to keep classes single-responsibility instead of building megaclasses.
-- Use clear PascalCase names for types and public members, and _camelCase private fields and camelCase for local variables.
+- Use clear PascalCase names for types and public members, and camelCase starting with underline for private members and regular camelCase for local variables.
 - Prefer `[SerializeField] private` fields over public fields used only for Inspector configuration.
 - Prefer `public get; private set;` for fields that must be read in other files. If write-access is needed, provide it via public functions instead.
 - Cache component references; avoid repeated `GetComponent` calls in per-frame or frequent callbacks.
@@ -31,12 +31,22 @@
 - Prefer prefabs, ScriptableObjects, and serialized references for reusable configuration and scene relationships.
 - Keep each script focused and use namespaces consistent with neighboring project code.
 
+## Architecture specification
+- Design Patterns:
+  * decouple data from logic using scriptableobjects
+  * Use State Pattern (Flat enum FSM or IState interface) for gameplay phases
+  * Avoid heap allocations inside Update(), FixedUpdate(), or LateUpdate()
+  * No LINQ, no string concatenation, and no Object.Find() in runtime hot paths
+  * Use Strategy Pattern (IStrategy interface) to separate implementation details instead of large if-else branches
+- Event System: Modular C# Action delegates; unbind on OnDisable()
+
 ## Assets and Safety
 
 - Preserve existing scenes, prefabs, asset settings, and `.meta` files unless the task requires changing them.
 - Do not modify generated files, `Library`, or third-party package source.
 - Avoid broad asset moves, deletions, or renames; confirm with the user when the requested scope is unclear or destructive.
 - When using Unity MCP, make only the scene, prefab, or asset changes needed for the request.
+- Do not make any changes to the rendering pipelines/settings without confirming.
 
 ## Workflow and Validation
 
