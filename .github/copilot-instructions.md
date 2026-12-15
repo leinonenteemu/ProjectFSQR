@@ -21,6 +21,7 @@
 ## Unity and C# Practices
 
 - Follow the style and architecture already present in the project; search for an existing solution before introducing a new system or manager.
+- Follow good code architecture and programming rules where applicable; Write code that follows the SOLID principles; Especially prefer to keep classes single-responsibility instead of building megaclasses.
 - Use clear PascalCase names for types and public members, and _camelCase private fields and camelCase for local variables.
 - Prefer `[SerializeField] private` fields over public fields used only for Inspector configuration.
 - Prefer `public get; private set;` for fields that must be read in other files. If write-access is needed, provide it via public functions instead.
